@@ -1,0 +1,22 @@
+name: Build Kext
+on: [push]
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile IntelUFSHCI.kext
+        run: |
+          mkdir -p IntelUFSHCI.kext/Contents/MacOS
+          cp Info.plist IntelUFSHCI.kext/Contents/
+          SDK=$(xcrun --sdk macosx --show-sdk-path)
+          clang++ -x c++ -arch x86_64 -mkernel -nostdlib -fno-builtin \
+            -I"$SDK/System/Library/Frameworks/Kernel.framework/Headers" \
+            -framework IOKit -framework Kernel \
+            -Wl,-kext IntelUFSHCI.cpp \
+            -o IntelUFSHCI.kext/Contents/MacOS/IntelUFSHCI
+          zip -r IntelUFSHCI.kext.zip IntelUFSHCI.kext
+      - uses: actions/upload-artifact@v4
+        with:
+          name: IntelUFSHCI.kext
+          path: IntelUFSHCI.kext.zip
