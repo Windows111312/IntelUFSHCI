@@ -11,7 +11,10 @@ jobs:
           cp Info.plist IntelUFSHCI.kext/Contents/
           SDK=$(xcrun --sdk macosx --show-sdk-path)
           clang++ -x c++ -arch x86_64 -mkernel -nostdlib -fno-builtin \
+            -DKERNEL -DKERNEL_PRIVATE -DAPPLE -Dx86_64 \
             -I"$SDK/System/Library/Frameworks/Kernel.framework/Headers" \
+            -I"$SDK/System/Library/Frameworks/Kernel.framework/PrivateHeaders" \
+            -F"$SDK/System/Library/Frameworks" \
             -framework IOKit -framework Kernel \
             -Wl,-kext IntelUFSHCI.cpp \
             -o IntelUFSHCI.kext/Contents/MacOS/IntelUFSHCI
