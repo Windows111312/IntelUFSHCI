@@ -7,7 +7,7 @@
 
 class IntelUFSHCI : public IOService {
     OSDeclareDefaultStructors(IntelUFSHCI)
-
+    typedef IOService super;
 private:
     IOPCIDevice* fPci {nullptr};
     IOMemoryMap* fMap {nullptr};
