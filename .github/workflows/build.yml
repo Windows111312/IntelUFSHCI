@@ -10,12 +10,11 @@ jobs:
           mkdir -p IntelUFSHCI.kext/Contents/MacOS
           cp Info.plist IntelUFSHCI.kext/Contents/
           SDK=$(xcrun --sdk macosx --show-sdk-path)
-          clang++ -x c++ -arch x86_64 -mkernel -nostdlib -fno-builtin \
+          clang++ -x c++ -arch x86_64 -mmacosx-version-min=14.0 -mkernel -nostdlib -fno-builtin -w \
             -DKERNEL -DKERNEL_PRIVATE -DAPPLE -Dx86_64 \
             -I"$SDK/System/Library/Frameworks/Kernel.framework/Headers" \
             -I"$SDK/System/Library/Frameworks/Kernel.framework/PrivateHeaders" \
-            -F"$SDK/System/Library/Frameworks" \
-            -framework IOKit -framework Kernel \
+            -lkmod -lcc_kext \
             -Wl,-kext IntelUFSHCI.cpp \
             -o IntelUFSHCI.kext/Contents/MacOS/IntelUFSHCI
           zip -r IntelUFSHCI.kext.zip IntelUFSHCI.kext
